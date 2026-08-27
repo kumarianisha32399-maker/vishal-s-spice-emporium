@@ -25,18 +25,39 @@ export type Product = {
 
 const img = (n: string) => `/images/${n}.jpg`;
 
-const productImagePool: Record<string, string[]> = {
-  Pickles: ["product-pickle-a", "product-pickle-b", "product-pickle-c"],
-  Masalas: ["product-masala-a", "product-masala-b"],
-  "Instant Mixes": ["product-mix-a", "product-mix-b"],
-  "Combo Packs": ["product-combo-a"],
-  "Wholesale Packs": ["product-wholesale-a"],
+const productImageBySlug: Record<string, string> = {
+  "p-mango-traditional": "product-pickle-a",
+  "p-mango-sweet": "product-pickle-b",
+  "p-lemon-spicy": "product-pickle-c",
+  "p-mixed-veg": "product-pickle-d",
+  "p-green-chilli": "product-pickle-e",
+  "p-red-chilli": "product-pickle-f",
+  "p-garlic": "product-pickle-g",
+  "p-amla": "product-pickle-h",
+  "p-goda": "product-masala-a",
+  "p-garam": "product-masala-b",
+  "p-kitchen-king": "product-masala-c",
+  "p-kolhapuri": "product-masala-kolhapuri",
+  "p-misal-masala": "product-masala-misal",
+  "p-biryani": "product-masala-biryani",
+  "p-chaat": "product-masala-chaat",
+  "p-curry": "product-masala-curry",
+  "p-thalipeeth": "product-mix-a",
+  "p-bhajani": "product-mix-b",
+  "p-misal-mix": "product-mix-misal",
+  "p-poha": "product-mix-poha",
+  "p-upma": "product-mix-upma",
+  "p-dosa": "product-mix-dosa",
+  "p-combo-pickle": "product-combo-a",
+  "p-combo-masala": "product-combo-masala",
+  "p-combo-family": "product-combo-family",
+  "p-combo-starter": "product-combo-starter",
+  "p-bulk-pickle": "product-wholesale-a",
+  "p-bulk-masala": "product-wholesale-masala",
 };
 
-const productImage = (category: string, i: number) => {
-  const pool = productImagePool[category] ?? productImagePool["Pickles"]!;
-  return img(pool[i % pool.length]!);
-};
+const productImage = (slug: string) => img(productImageBySlug[slug] ?? "product-pickle-a");
+
 
 export const categories = [
   {
