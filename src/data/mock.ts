@@ -646,7 +646,7 @@ export const products: Product[] = seeds.map((s, i) => {
     stock,
     featured,
     bestSeller,
-    _slug,
+    slug,
   ] = s;
   return {
     id: `VP${String(i + 101)}`,
@@ -662,9 +662,9 @@ export const products: Product[] = seeds.map((s, i) => {
     unit,
     rating,
     reviewCount,
-    image: productImage(category, i),
+    image: productImage(slug),
     gallery: [
-      productImage(category, i),
+      productImage(slug),
       img("scene-jars"),
       img("scene-kitchen"),
       img("scene-spices"),
